@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Archivo", "IBM Plex Sans", sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-paper: #eef1f6;
+  --color-card: #fbfcfe;
+  --color-line: #d9e0ec;
+  --color-line-soft: #e7ecf4;
+
+  --color-ink: #0d1b2e;
+  --color-ink-2: #33455e;
+  --color-ink-3: #5d6f88;
+
+  --color-navy: #0b1b33;
+  --color-navy-2: #11294a;
+  --color-navy-3: #17345c;
+
+  --color-signal: #f16e00;
+  --color-signal-deep: #c95a00;
+  --color-signal-soft: #fdeedd;
+
+  --color-ok: #0d8f63;
+  --color-ok-soft: #d9f2e8;
+  --color-warn: #b26a00;
+  --color-warn-soft: #fbeed3;
+  --color-bad: #cf3434;
+  --color-bad-soft: #fadfdd;
+
+  --shadow-card: 0 1px 2px rgba(13, 27, 46, 0.06), 0 4px 16px rgba(13, 27, 46, 0.05);
+  --shadow-pop: 0 8px 32px rgba(13, 27, 46, 0.18);
+}
+
+html, body {
+  margin: 0;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fond ambiant : grille fine + halo signal discret */
+.ambient-bg {
+  background-image:
+    radial-gradient(900px 420px at 85% -10%, rgba(241, 110, 0, 0.07), transparent 60%),
+    radial-gradient(700px 380px at -10% 110%, rgba(11, 27, 51, 0.06), transparent 55%),
+    linear-gradient(to right, rgba(13, 27, 46, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 27, 46, 0.035) 1px, transparent 1px);
+  background-size: auto, auto, 32px 32px, 32px 32px;
+}
+
+.sidebar-texture {
+  background-image:
+    radial-gradient(420px 300px at 110% 0%, rgba(241, 110, 0, 0.12), transparent 60%),
+    linear-gradient(to bottom, #0d2140, #0b1b33 40%, #091526);
+}
+
+::selection {
+  background: rgba(241, 110, 0, 0.25);
+}
+
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: #c3cddd; border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
+*::-webkit-scrollbar-thumb:hover { background: #a8b6cc; border: 2px solid transparent; background-clip: content-box; }
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slide-left {
+  from { opacity: 0; transform: translateX(16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes ticker-x {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes ping-dot {
+  0%   { transform: scale(1); opacity: 0.9; }
+  70%  { transform: scale(2.4); opacity: 0; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+@keyframes bar-grow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+.anim-rise    { animation: rise-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-fade    { animation: fade-in 0.3s ease both; }
+.anim-slide   { animation: slide-left 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-ticker  { animation: ticker-x 36s linear infinite; }
+.anim-bar     { transform-origin: left; animation: bar-grow 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.stagger > *  { animation: rise-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.stagger > *:nth-child(1) { animation-delay: 0.02s; }
+.stagger > *:nth-child(2) { animation-delay: 0.07s; }
+.stagger > *:nth-child(3) { animation-delay: 0.12s; }
+.stagger > *:nth-child(4) { animation-delay: 0.17s; }
+.stagger > *:nth-child(5) { animation-delay: 0.22s; }
+.stagger > *:nth-child(6) { animation-delay: 0.27s; }
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+input[type="date"]::-webkit-calendar-picker-indicator { cursor: pointer; opacity: 0.55; }
